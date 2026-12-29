@@ -1,0 +1,650 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAVORELL | Timeless Jewellery</title>
+<style>
+:root {
+  --gold:#D6BD99;
+  --ivory:#F4EEE4;
+  --beige:#E5D5C1;
+  --taupe:#C5B7A5;
+  --dark:#292522;
+  --white:#fff;
+  --muted:#77716a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--dark);font-family:Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:10;background:#f4eee4ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--beige)}
+.nav{max-width:1200px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-family:Georgia,serif;font-size:27px;letter-spacing:5px}
+.navlinks{display:flex;gap:22px;align-items:center;font-size:13px}
+.navlinks a:hover{color:#98784e}
+.btn{border:0;background:var(--dark);color:white;padding:12px 19px;letter-spacing:1px;font-size:12px}
+.btn.gold{background:var(--gold);color:var(--dark)}
+.btn.light{background:transparent;border:1px solid var(--taupe);color:var(--dark)}
+.btn.danger{background:#8e3e36}
+.container{max-width:1200px;margin:auto;padding:55px 22px}
+.hero{min-height:590px;position:relative;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,#292522dd,#29252233),url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1800&q=85') center/cover;color:white}
+.hero video{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;display:none}
+.hero:has(video.active){background:#292522}
+.hero:has(video.active)::after{content:"";position:absolute;inset:0;background:#17130f66}
+.hero-content{position:relative;z-index:2;max-width:1200px;width:100%;margin:auto;padding:60px 25px}
+.eyebrow{text-transform:uppercase;letter-spacing:4px;font-size:11px;color:var(--gold)}
+.hero h1{font-family:Georgia,serif;font-size:clamp(42px,7vw,78px);font-weight:400;max-width:700px;margin:18px 0}
+.hero p{letter-spacing:1px;line-height:1.8;max-width:470px;color:#eee}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-family:Georgia,serif;font-weight:400;font-size:38px;margin:8px}
+.section-title p{color:var(--muted);font-size:13px}
+.toolbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+input,select,textarea{padding:12px;border:1px solid var(--beige);background:#fffaf4;color:var(--dark);width:100%;outline:none}
+.toolbar input{max-width:300px}
+.toolbar select{max-width:200px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.product{background:#fffaf5}
+.product img{width:100%;height:310px;object-fit:cover;display:block}
+.product-info{padding:18px}
+.product-info h3{font-family:Georgia,serif;font-weight:400;font-size:21px;margin:0 0 8px}
+.price{font-size:14px;letter-spacing:1px}
+.product-info p{font-size:12px;color:var(--muted);min-height:30px}
+.product-actions{display:flex;gap:8px;margin-top:14px}
+.product-actions button{flex:1}
+.card{background:#fffaf5;padding:24px;border:1px solid var(--beige)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+footer{background:var(--dark);color:var(--ivory);padding:50px 22px;text-align:center}
+footer .logo{margin-bottom:15px}
+footer p{font-size:12px;color:#c5b7a5;line-height:1.8}
+.modal{position:fixed;inset:0;background:#0009;z-index:30;display:none;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.modal-box{background:var(--ivory);width:min(650px,100%);max-height:90vh;overflow:auto;padding:25px;position:relative}
+.close{float:right;border:0;background:none;font-size:24px}
+.formrow{margin:12px 0}
+.formrow label{display:block;font-size:12px;margin-bottom:6px;color:var(--muted)}
+.cart-item{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--beige);padding:12px 0;font-size:13px}
+.hidden{display:none!important}
+.badge{display:inline-block;background:var(--gold);padding:6px 10px;font-size:10px;letter-spacing:1px}
+.dashboard{display:none;min-height:100vh;background:#eee8df}
+.dash-top{background:var(--dark);color:white;padding:18px 25px;display:flex;justify-content:space-between;align-items:center}
+.dash-layout{display:grid;grid-template-columns:210px 1fr;min-height:calc(100vh - 60px)}
+.sidebar{background:#342f2a;padding:18px}
+.sidebar button{width:100%;padding:13px;text-align:left;color:#eee;background:none;border:0;font-size:13px}
+.sidebar button:hover,.sidebar button.selected{background:#51483e;color:var(--gold)}
+.dash-main{padding:25px;overflow:auto}
+.dash-page{display:none}
+.dash-page.active{display:block}
+.stat{background:#fffaf5;padding:20px;border:1px solid var(--beige)}
+.stat small{color:var(--muted)}
+.stat strong{display:block;font-size:24px;margin-top:10px}
+table{width:100%;border-collapse:collapse;background:#fffaf5;font-size:12px}
+th,td{padding:12px;border-bottom:1px solid var(--beige);text-align:left;vertical-align:top}
+th{background:#e9dfd1}
+.table-wrap{overflow:auto;margin-top:18px}
+.notice{padding:12px;background:#efe4d3;font-size:12px;margin:12px 0}
+@media(max-width:750px){
+ .nav{flex-wrap:wrap}.navlinks{width:100%;justify-content:space-between;gap:8px;flex-wrap:wrap}
+ .hero{min-height:520px}.products{grid-template-columns:repeat(2,1fr);gap:12px}
+ .product img{height:220px}.product-info{padding:12px}
+ .grid2,.grid3{grid-template-columns:1fr}
+ .dash-layout{grid-template-columns:1fr}
+ .sidebar{display:flex;overflow:auto;gap:5px;padding:8px}
+ .sidebar button{white-space:nowrap;width:auto}
+ .dash-main{padding:13px}
+}
+@media(max-width:430px){
+ .products{grid-template-columns:1fr 1fr}
+ .product img{height:170px}
+ .logo{font-size:22px}
+ .container{padding:38px 14px}
+ .section-title h2{font-size:30px}
+}
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <nav class="nav">
+    <a class="logo" href="#" onclick="showStore()">NAVORELL</a>
+    <div class="navlinks">
+      <a href="#home">HOME</a>
+      <a href="#collection">COLLECTION</a>
+      <a href="#membership">MEMBERSHIP</a>
+      <a href="#" onclick="openAccount()">ACCOUNT</a>
+      <a href="#" onclick="openCart()">BAG (<span id="cartCount">0</span>)</a>
+    </div>
+  </nav>
+</header>
+
+<main id="store">
+<section class="hero" id="home">
+  <video id="heroVideo" autoplay muted loop playsinline></video>
+  <div class="hero-content">
+    <div class="eyebrow">LUXURY JEWELLERY</div>
+    <h1>Elegance That Lasts Beyond Time.</h1>
+    <p>Discover jewellery designed to celebrate your individuality, confidence and timeless beauty.</p>
+    <a href="#collection" class="btn gold">EXPLORE COLLECTION</a>
+  </div>
+</section>
+
+<section class="container" id="collection">
+  <div class="section-title">
+    <div class="eyebrow">THE NAVORELL COLLECTION</div>
+    <h2>Find Your Timeless Piece</h2>
+    <p>Thoughtfully selected pieces for every moment.</p>
+  </div>
+  <div class="toolbar">
+    <input id="search" placeholder="Search jewellery..." oninput="renderProducts()">
+    <select id="categoryFilter" onchange="renderProducts()">
+      <option value="All">All Categories</option>
+      <option value="Rings">Rings</option>
+      <option value="Necklaces">Necklaces</option>
+      <option value="Bracelets">Bracelets</option>
+    </select>
+    <select id="sortFilter" onchange="renderProducts()">
+      <option value="default">Sort by</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+    </select>
+  </div>
+  <div class="products" id="productGrid"></div>
+</section>
+
+<section class="container" id="membership">
+  <div class="section-title">
+    <div class="eyebrow">THE NAVORELL PRIVILEGE</div>
+    <h2>A Little More, Every Time</h2>
+    <p>Enjoy exclusive savings as your verified purchases grow.</p>
+  </div>
+  <div class="grid3">
+    <div class="card"><span class="badge">GOLD</span><h2>5% OFF</h2><p>For customers with LKR 10,000 in verified purchases.</p></div>
+    <div class="card"><span class="badge">PLATINUM</span><h2>10% OFF</h2><p>For customers with LKR 30,000 in verified purchases.</p></div>
+    <div class="card"><span class="badge">DIAMOND</span><h2>15% OFF</h2><p>For customers with LKR 60,000 in verified purchases.</p></div>
+  </div>
+</section>
+</main>
+
+<footer id="siteFooter">
+  <div class="logo">NAVORELL</div>
+  <p>Wear What Makes You Feel Timeless.</p>
+  <p id="socialLinks"></p>
+  <p>© <span id="year"></span> NAVORELL. All rights reserved.</p>
+  <p><a href="#home">Back to top ↑</a></p>
+</footer>
+
+<section class="dashboard" id="dashboard">
+  <div class="dash-top">
+    <div class="logo">NAVORELL <span style="font-size:11px;letter-spacing:1px">OWNER</span></div>
+    <button class="btn gold" onclick="ownerLogout()">LOG OUT</button>
+  </div>
+  <div class="dash-layout">
+    <aside class="sidebar">
+      <button class="selected" onclick="dashPage('overview',this)">Overview</button>
+      <button onclick="dashPage('orders',this)">Orders</button>
+      <button onclick="dashPage('products',this)">Products</button>
+      <button onclick="dashPage('inventory',this)">Inventory</button>
+      <button onclick="dashPage('customers',this)">Customers</button>
+      <button onclick="dashPage('reports',this)">Reports</button>
+      <button onclick="dashPage('settings',this)">Settings</button>
+    </aside>
+    <div class="dash-main">
+      <section class="dash-page active" id="page-overview">
+        <h2>Dashboard Overview</h2>
+        <div class="grid3" id="overviewStats"></div>
+        <h3>Recent Orders</h3><div class="table-wrap" id="recentOrders"></div>
+      </section>
+      <section class="dash-page" id="page-orders">
+        <h2>Orders Management</h2>
+        <div class="table-wrap" id="ordersTable"></div>
+      </section>
+      <section class="dash-page" id="page-products">
+        <h2>Product Management</h2>
+        <div class="card">
+          <h3>Add / Edit Product</h3>
+          <input type="hidden" id="editProductId">
+          <div class="grid2">
+            <div class="formrow"><label>Product name</label><input id="pName"></div>
+            <div class="formrow"><label>Category</label><select id="pCategory"><option>Rings</option><option>Necklaces</option><option>Bracelets</option></select></div>
+            <div class="formrow"><label>Price (LKR)</label><input id="pPrice" type="number" min="0"></div>
+            <div class="formrow"><label>Stock quantity</label><input id="pStock" type="number" min="0"></div>
+          </div>
+          <div class="formrow"><label>Image URL</label><input id="pImage"></div>
+          <div class="formrow"><label>Description</label><textarea id="pDescription"></textarea></div>
+          <button class="btn" onclick="saveProduct()">SAVE PRODUCT</button>
+          <button class="btn light" onclick="clearProductForm()">CLEAR</button>
+        </div>
+        <div class="table-wrap" id="productsTable"></div>
+      </section>
+      <section class="dash-page" id="page-inventory">
+        <h2>Inventory</h2><div class="table-wrap" id="inventoryTable"></div>
+      </section>
+      <section class="dash-page" id="page-customers">
+        <h2>Customers</h2><div class="table-wrap" id="customersTable"></div>
+      </section>
+      <section class="dash-page" id="page-reports">
+        <h2>Sales & Profit Reports</h2>
+        <div class="grid2">
+          <div class="formrow"><label>Monthly report</label><input type="month" id="reportMonth" onchange="renderReports()"></div>
+          <div class="formrow"><label>Yearly report</label><select id="reportYear" onchange="renderReports()"></select></div>
+        </div>
+        <div id="reportResults"></div>
+        <button class="btn" onclick="exportOrders()">EXPORT ORDERS CSV</button>
+      </section>
+      <section class="dash-page" id="page-settings">
+        <h2>Store Settings</h2>
+        <div class="card">
+          <div class="formrow"><label>WhatsApp number (Sri Lanka)</label><input id="settingWhatsapp" placeholder="0700000000"></div>
+          <div class="formrow"><label>Delivery fee (LKR)</label><input id="settingDelivery" type="number"></div>
+          <div class="formrow"><label>Marketing expenses (LKR)</label><input id="settingMarketing" type="number"></div>
+          <div class="formrow"><label>Estimated packaging expense per order (LKR)</label><input id="settingPackaging" type="number"></div>
+          <div class="formrow"><label>Hero video MP4 URL (optional)</label><input id="settingVideo" placeholder="https://example.com/video.mp4"></div>
+          <div class="formrow"><label>Instagram URL</label><input id="settingInstagram"></div>
+          <div class="formrow"><label>Facebook URL</label><input id="settingFacebook"></div>
+          <div class="formrow"><label>TikTok URL</label><input id="settingTikTok"></div>
+          <button class="btn" onclick="saveSettings()">SAVE SETTINGS</button>
+        </div>
+        <div class="notice">Prototype storage: settings, products and orders are saved in this browser only. Export your records regularly. Do not use this prototype to store sensitive payment information.</div>
+        <button class="btn danger" onclick="resetDemo()">RESET ALL DEMO DATA</button>
+      </section>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="cartModal"><div class="modal-box">
+  <button class="close" onclick="closeModal('cartModal')">×</button>
+  <h2>Your Shopping Bag</h2><div id="cartItems"></div><div id="cartTotals"></div>
+  <button class="btn gold" onclick="openCheckout()">PROCEED TO CHECKOUT</button>
+</div></div>
+
+<div class="modal" id="checkoutModal"><div class="modal-box">
+  <button class="close" onclick="closeModal('checkoutModal')">×</button>
+  <h2>Complete Your Order</h2>
+  <div class="formrow"><label>Full name</label><input id="customerName"></div>
+  <div class="formrow"><label>Phone number</label><input id="customerPhone"></div>
+  <div class="formrow"><label>Email (optional)</label><input id="customerEmail" type="email"></div>
+  <div class="formrow"><label>Delivery address</label><textarea id="customerAddress"></textarea></div>
+  <div class="formrow"><label>Payment method</label><select id="paymentMethod"><option value="Bank Transfer">Bank Transfer</option><option value="Cash on Delivery">Cash on Delivery</option></select></div>
+  <div id="checkoutSummary"></div>
+  <button class="btn gold" onclick="placeOrder()">PLACE ORDER VIA WHATSAPP</button>
+</div></div>
+
+<div class="modal" id="accountModal"><div class="modal-box">
+  <button class="close" onclick="closeModal('accountModal')">×</button>
+  <h2>Customer Account</h2>
+  <div class="formrow"><label>Your name</label><input id="accountName"></div>
+  <div class="formrow"><label>Phone number</label><input id="accountPhone"></div>
+  <button class="btn" onclick="saveAccount()">SAVE ACCOUNT</button>
+  <div id="accountDetails"></div>
+</div></div>
+
+<div class="modal" id="loginModal"><div class="modal-box">
+  <button class="close" onclick="closeModal('loginModal')">×</button>
+  <h2>Owner Login</h2>
+  <p class="notice">Demo owner access. Change the password in the code before any real launch.</p>
+  <div class="formrow"><label>Password</label><input id="ownerPassword" type="password" placeholder="Enter owner password"></div>
+  <button class="btn" onclick="ownerLogin()">LOGIN</button>
+  <p id="loginError" style="color:#9b3228"></p>
+</div></div>
+
+<script>
+const KEY = "navorell_new_store_v1";
+const OWNER_PASSWORD = "ChangeThis123!";
+const TEST_WHATSAPP = "0706473871";
+
+const starterProducts = [
+ {id:"P001",name:"Eternal Gold Ring",category:"Rings",price:8500,stock:10,image:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=85",description:"A refined piece for everyday elegance."},
+ {id:"P002",name:"Pearl Elegance Necklace",category:"Necklaces",price:12500,stock:8,image:"https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85",description:"A graceful statement with timeless charm."},
+ {id:"P003",name:"Classic Gold Bracelet",category:"Bracelets",price:9900,stock:7,image:"https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85",description:"Minimal design with a luxurious finish."},
+ {id:"P004",name:"Crystal Bloom Ring",category:"Rings",price:7500,stock:12,image:"https://images.unsplash.com/photo-1603561596112-0a132b757442?auto=format&fit=crop&w=900&q=85",description:"A delicate touch for special moments."},
+ {id:"P005",name:"Golden Layer Necklace",category:"Necklaces",price:14500,stock:5,image:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85",description:"An elegant accessory for every occasion."},
+ {id:"P006",name:"Soft Luxe Bracelet",category:"Bracelets",price:6800,stock:9,image:"https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=900&q=85",description:"Understated luxury, beautifully finished."}
+];
+
+function defaultData(){
+ return {
+  products:starterProducts.map(p=>({...p})),
+  orders:[],
+  customers:[],
+  settings:{whatsapp:TEST_WHATSAPP,delivery:350,marketing:0,packaging:100,video:"",instagram:"",facebook:"",tiktok:""},
+  nextOrder:1,
+  nextInvoice:1
+ };
+}
+function loadData(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(KEY));
+  if(saved && Array.isArray(saved.products) && Array.isArray(saved.orders)){
+   return {...defaultData(),...saved,settings:{...defaultData().settings,...(saved.settings||{})}};
+  }
+ }catch(e){}
+ return defaultData();
+}
+let db=loadData();
+let cart=JSON.parse(sessionStorage.getItem("navorell_cart")||"[]");
+let account=JSON.parse(localStorage.getItem("navorell_customer")||"null");
+
+function saveData(){localStorage.setItem(KEY,JSON.stringify(db))}
+function money(n){return "LKR "+Number(n||0).toLocaleString("en-LK",{maximumFractionDigits:2})}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function whatsappDigits(number){
+ let n=String(number||"").replace(/\D/g,"");
+ if(n.startsWith("0")) n="94"+n.slice(1);
+ else if(n.startsWith("94")){}
+ else if(n.length===9)n="94"+n;
+ return n;
+}
+function memberInfo(phone){
+ const c=db.customers.find(x=>x.phone===phone);
+ const total=c?c.totalSpent||0:0;
+ if(total>=60000)return {name:"DIAMOND",discount:15};
+ if(total>=30000)return {name:"PLATINUM",discount:10};
+ if(total>=10000)return {name:"GOLD",discount:5};
+ return {name:"STANDARD",discount:0};
+}
+function customerByPhone(phone){
+ let c=db.customers.find(x=>x.phone===phone);
+ if(!c){c={name:"Customer",phone,totalSpent:0,orders:0};db.customers.push(c)}
+ return c;
+}
+function renderProducts(){
+ const search=(document.getElementById("search")?.value||"").toLowerCase();
+ const cat=document.getElementById("categoryFilter")?.value||"All";
+ let items=db.products.filter(p=>(cat==="All"||p.category===cat)&&(`${p.name} ${p.category} ${p.description}`).toLowerCase().includes(search));
+ const sort=document.getElementById("sortFilter")?.value;
+ if(sort==="low")items.sort((a,b)=>a.price-b.price);
+ if(sort==="high")items.sort((a,b)=>b.price-a.price);
+ document.getElementById("productGrid").innerHTML=items.map(p=>`
+ <article class="product">
+  <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">
+  <div class="product-info">
+   <h3>${esc(p.name)}</h3><div class="price">${money(p.price)}</div>
+   <p>${esc(p.description||"A NAVORELL jewellery piece.")}</p>
+   <small>${p.stock>0?`${p.stock} available`:"Out of stock"}</small>
+   <div class="product-actions">
+    <button class="btn gold" ${p.stock<=0?"disabled":""} onclick="addToCart('${p.id}')">ADD TO BAG</button>
+   </div>
+  </div>
+ </article>`).join("")||"<p>No products found.</p>";
+}
+function addToCart(id){
+ const p=db.products.find(x=>x.id===id);
+ if(!p||p.stock<=0)return alert("This product is currently unavailable.");
+ const item=cart.find(x=>x.id===id);
+ if(item){if(item.qty>=p.stock)return alert("You have reached available stock.");item.qty++}
+ else cart.push({id,qty:1});
+ saveCart();alert("Added to your bag.");
+}
+function saveCart(){sessionStorage.setItem("navorell_cart",JSON.stringify(cart));document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0)}
+function subtotal(){return cart.reduce((s,x)=>{const p=db.products.find(p=>p.id===x.id);return s+(p?p.price*x.qty:0)},0)}
+function openCart(){
+ document.getElementById("cartItems").innerHTML=cart.map(x=>{
+  const p=db.products.find(p=>p.id===x.id);if(!p)return "";
+  return `<div class="cart-item"><span>${esc(p.name)} × ${x.qty}<br>${money(p.price*x.qty)}</span><span><button onclick="changeQty('${p.id}',-1)">−</button> <button onclick="changeQty('${p.id}',1)">+</button> <button onclick="removeCart('${p.id}')">Remove</button></span></div>`;
+ }).join("")||"<p>Your bag is empty.</p>";
+ document.getElementById("cartTotals").innerHTML=`<p>Subtotal: <b>${money(subtotal())}</b></p>`;
+ showModal("cartModal");
+}
+function changeQty(id,delta){
+ const x=cart.find(i=>i.id===id),p=db.products.find(i=>i.id===id);
+ if(!x||!p)return;
+ x.qty+=delta;
+ if(x.qty<=0)cart=cart.filter(i=>i.id!==id);
+ else if(x.qty>p.stock){x.qty=p.stock;alert("Maximum available stock reached.")}
+ saveCart();openCart();
+}
+function removeCart(id){cart=cart.filter(x=>x.id!==id);saveCart();openCart()}
+function openCheckout(){
+ if(!cart.length)return alert("Your bag is empty.");
+ closeModal("cartModal");
+ if(account){
+  document.getElementById("customerName").value=account.name||"";
+  document.getElementById("customerPhone").value=account.phone||"";
+ }
+ const phone=document.getElementById("customerPhone").value;
+ const m=memberInfo(phone);
+ const discount=subtotal()*m.discount/100;
+ document.getElementById("checkoutSummary").innerHTML=`<div class="notice">Membership: ${m.name} (${m.discount}% discount)<br>Subtotal: ${money(subtotal())}<br>Discount: −${money(discount)}<br>Delivery: ${money(db.settings.delivery)}<br><b>Total: ${money(subtotal()-discount+Number(db.settings.delivery))}</b></div>`;
+ showModal("checkoutModal");
+}
+function placeOrder(){
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+ if(!name||!phone||!address)return alert("Please complete your name, phone number and delivery address.");
+ if(!cart.length)return alert("Your bag is empty.");
+ for(const x of cart){const p=db.products.find(p=>p.id===x.id);if(!p||p.stock<x.qty)return alert("Sorry, stock changed for one of your products. Please check your bag.");}
+ const wa=whatsappDigits(db.settings.whatsapp);
+ if(!wa||wa.length<11)return alert("WhatsApp number is not configured. Please contact the store.");
+ const member=memberInfo(phone);
+ const sub=subtotal(),discount=sub*member.discount/100,delivery=Number(db.settings.delivery)||0;
+ const total=sub-discount+delivery;
+ const order={
+  id:db.nextOrder++,invoice:"INV-"+String(db.nextInvoice++).padStart(4,"0"),
+  date:new Date().toISOString(),name,phone,email:document.getElementById("customerEmail").value.trim(),
+  address,method:document.getElementById("paymentMethod").value,
+  items:cart.map(x=>{const p=db.products.find(p=>p.id===x.id);return {id:p.id,name:p.name,qty:x.qty,price:p.price,cost:Number(p.cost)||0}}),
+  subtotal:sub,discount,discountRate:member.discount,delivery,packaging:Number(db.settings.packaging)||0,
+  total,status:"Pending",payment:"Unverified",marketing:0
+ };
+ db.orders.push(order);
+ saveData();
+ const message=[
+  "Hello NAVORELL, I would like to place an order.",
+  `Order: #${String(order.id).padStart(7,"0")}`,
+  `Invoice: ${order.invoice}`,
+  `Customer: ${name}`,
+  `Phone: ${phone}`,
+  `Address: ${address}`,
+  "Items:",
+  ...order.items.map(i=>`${i.name} x ${i.qty} - ${money(i.price*i.qty)}`),
+  `Subtotal: ${money(sub)}`,
+  `Membership discount (${member.discount}%): -${money(discount)}`,
+  `Delivery: ${money(delivery)}`,
+  `Total: ${money(total)}`,
+  `Payment: ${order.method}`,
+  "Please confirm my order. Thank you."
+ ].join("\n");
+ cart=[];saveCart();
+ closeModal("checkoutModal");
+ window.open(`https://wa.me/${wa}?text=${encodeURIComponent(message)}`,"_blank");
+ alert("Your order has been saved as pending. NAVORELL will confirm it after checking payment and availability.");
+}
+function showModal(id){document.getElementById(id).classList.add("show")}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+function openAccount(){
+ if(account){
+  const m=memberInfo(account.phone);
+  document.getElementById("accountDetails").innerHTML=`<div class="notice">Welcome, ${esc(account.name)}<br>Membership: <b>${m.name}</b><br>Verified purchase total: ${money(db.customers.find(c=>c.phone===account.phone)?.totalSpent||0)}<br>Discount: ${m.discount}%</div>`;
+  document.getElementById("accountName").value=account.name;
+  document.getElementById("accountPhone").value=account.phone;
+ }else document.getElementById("accountDetails").innerHTML="";
+ showModal("accountModal");
+}
+function saveAccount(){
+ const name=document.getElementById("accountName").value.trim(),phone=document.getElementById("accountPhone").value.trim();
+ if(!name||!phone)return alert("Enter your name and phone number.");
+ account={name,phone};localStorage.setItem("navorell_customer",JSON.stringify(account));
+ const c=customerByPhone(phone);c.name=name;saveData();openAccount();
+}
+function showStore(){
+ document.getElementById("store").style.display="block";
+ document.getElementById("siteHeader").style.display="block";
+ document.getElementById("siteFooter").style.display="block";
+ document.getElementById("dashboard").style.display="none";
+}
+function showDashboard(){
+ document.getElementById("store").style.display="none";
+ document.getElementById("siteHeader").style.display="none";
+ document.getElementById("siteFooter").style.display="none";
+ document.getElementById("dashboard").style.display="block";
+ renderDashboard();
+}
+function ownerLogin(){
+ if(document.getElementById("ownerPassword").value===OWNER_PASSWORD){
+  closeModal("loginModal");showDashboard();history.replaceState(null,"",location.pathname+"#owner");
+ }else document.getElementById("loginError").textContent="Incorrect password.";
+}
+function ownerLogout(){showStore();history.replaceState(null,"",location.pathname)}
+function dashPage(page,button){
+ document.querySelectorAll(".dash-page").forEach(x=>x.classList.remove("active"));
+ document.getElementById("page-"+page).classList.add("active");
+ document.querySelectorAll(".sidebar button").forEach(x=>x.classList.remove("selected"));
+ button.classList.add("selected");
+ renderDashboard();
+}
+function statCard(label,value){return `<div class="stat"><small>${label}</small><strong>${value}</strong></div>`}
+function renderDashboard(){
+ const paid=db.orders.filter(o=>o.payment==="Verified");
+ const sales=paid.reduce((s,o)=>s+o.total,0);
+ const pending=db.orders.filter(o=>o.payment!=="Verified").length;
+ document.getElementById("overviewStats").innerHTML=
+  statCard("Verified sales",money(sales))+statCard("Total orders",db.orders.length)+statCard("Pending payments",pending);
+ document.getElementById("recentOrders").innerHTML=ordersHTML(db.orders.slice(-5).reverse());
+ document.getElementById("ordersTable").innerHTML=ordersHTML(db.orders.slice().reverse(),true);
+ document.getElementById("productsTable").innerHTML=productsHTML();
+ document.getElementById("inventoryTable").innerHTML=`<table><tr><th>Product</th><th>Stock</th><th>Adjust stock</th></tr>${db.products.map(p=>`<tr><td>${esc(p.name)}</td><td>${p.stock}</td><td><button onclick="adjustStock('${p.id}',-1)">−</button> <button onclick="adjustStock('${p.id}',1)">+</button></td></tr>`).join("")}</table>`;
+ document.getElementById("customersTable").innerHTML=`<table><tr><th>Name</th><th>Phone</th><th>Verified spend</th><th>Membership</th></tr>${db.customers.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.phone)}</td><td>${money(c.totalSpent)}</td><td>${memberInfo(c.phone).name}</td></tr>`).join("")}</table>`;
+ if(!document.getElementById("reportMonth").value)document.getElementById("reportMonth").value=new Date().toISOString().slice(0,7);
+ const years=[...new Set([new Date().getFullYear(),...db.orders.map(o=>new Date(o.date).getFullYear())])].sort((a,b)=>b-a);
+ document.getElementById("reportYear").innerHTML=years.map(y=>`<option>${y}</option>`).join("");
+ renderReports();
+}
+function ordersHTML(orders,actions=false){
+ return `<table><tr><th>Order</th><th>Date</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th>${actions?"<th>Actions</th>":""}</tr>${orders.map(o=>`<tr>
+ <td>#${String(o.id).padStart(7,"0")}<br>${o.invoice}</td>
+ <td>${new Date(o.date).toLocaleDateString()}</td><td>${esc(o.name)}<br>${esc(o.phone)}</td>
+ <td>${money(o.total)}</td><td>${esc(o.payment)}</td><td>${esc(o.status)}</td>
+ ${actions?`<td>
+ <button onclick="verifyPayment(${o.id})">Verify payment</button>
+ <select onchange="updateOrderStatus(${o.id},this.value)"><option value="">Change status</option><option>Processing</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option></select>
+ <button onclick="printInvoice(${o.id})">Invoice</button>
+ </td>`:""}
+ </tr>`).join("")}</table>`;
+}
+function productsHTML(){
+ return `<table><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr>${db.products.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.category)}</td><td>${money(p.price)}</td><td>${p.stock}</td><td><button onclick="editProduct('${p.id}')">Edit</button> <button onclick="deleteProduct('${p.id}')">Delete</button></td></tr>`).join("")}</table>`;
+}
+function verifyPayment(id){
+ const o=db.orders.find(x=>x.id===id);if(!o||o.payment==="Verified")return;
+ if(!confirm("Confirm that payment has been received?"))return;
+ o.payment="Verified";o.status="Confirmed";
+ o.items.forEach(i=>{const p=db.products.find(p=>p.id===i.id);if(p)p.stock=Math.max(0,p.stock-i.qty)});
+ const c=customerByPhone(o.phone);c.name=o.name;c.totalSpent=(c.totalSpent||0)+o.total;c.orders=(c.orders||0)+1;
+ saveData();renderDashboard();
+}
+function updateOrderStatus(id,status){
+ if(!status)return;
+ const o=db.orders.find(x=>x.id===id);if(!o)return;
+ if(status==="Cancelled"&&o.status!=="Cancelled"&&o.payment==="Verified"){
+  if(!confirm("This verified order has already reduced stock. Cancel it and restore the items to stock?"))return;
+  o.items.forEach(i=>{const p=db.products.find(p=>p.id===i.id);if(p)p.stock+=i.qty});
+  const c=db.customers.find(c=>c.phone===o.phone);
+  if(c){c.totalSpent=Math.max(0,c.totalSpent-o.total);c.orders=Math.max(0,c.orders-1)}
+ }
+ o.status=status;saveData();renderDashboard();
+}
+function adjustStock(id,amount){const p=db.products.find(p=>p.id===id);if(p){p.stock=Math.max(0,p.stock+amount);saveData();renderDashboard()}}
+function saveProduct(){
+ const id=document.getElementById("editProductId").value;
+ const product={id:id||"P"+Date.now(),name:document.getElementById("pName").value.trim(),category:document.getElementById("pCategory").value,price:Number(document.getElementById("pPrice").value),stock:Number(document.getElementById("pStock").value),image:document.getElementById("pImage").value.trim(),description:document.getElementById("pDescription").value.trim()};
+ if(!product.name||product.price<0||!Number.isFinite(product.price)||product.stock<0)return alert("Please enter valid product details.");
+ if(id){const i=db.products.findIndex(p=>p.id===id);if(i>=0)db.products[i]=product}
+ else db.products.push(product);
+ saveData();clearProductForm();renderDashboard();renderProducts();alert("Product saved.");
+}
+function editProduct(id){
+ const p=db.products.find(x=>x.id===id);if(!p)return;
+ document.getElementById("editProductId").value=p.id;
+ document.getElementById("pName").value=p.name;
+ document.getElementById("pCategory").value=p.category;
+ document.getElementById("pPrice").value=p.price;
+ document.getElementById("pStock").value=p.stock;
+ document.getElementById("pImage").value=p.image;
+ document.getElementById("pDescription").value=p.description||"";
+ window.scrollTo(0,0);
+}
+function clearProductForm(){["editProductId","pName","pPrice","pStock","pImage","pDescription"].forEach(id=>document.getElementById(id).value="")}
+function deleteProduct(id){if(!confirm("Delete this product?"))return;db.products=db.products.filter(p=>p.id!==id);saveData();renderDashboard();renderProducts()}
+function renderReports(){
+ const month=document.getElementById("reportMonth").value;
+ const year=Number(document.getElementById("reportYear").value||new Date().getFullYear());
+ const monthly=db.orders.filter(o=>o.payment==="Verified"&&o.date.slice(0,7)===month);
+ const yearly=db.orders.filter(o=>o.payment==="Verified"&&new Date(o.date).getFullYear()===year);
+ function summary(list){
+  const revenue=list.reduce((s,o)=>s+o.total,0);
+  const productCost=list.reduce((s,o)=>s+o.items.reduce((a,i)=>a+i.cost*i.qty,0),0);
+  const delivery=list.reduce((s,o)=>s+Number(o.delivery||0),0);
+  const packaging=list.reduce((s,o)=>s+Number(o.packaging||0),0);
+  const marketing=Number(db.settings.marketing)||0;
+  const profit=revenue-productCost-delivery-packaging-marketing;
+  return {revenue,productCost,delivery,packaging,marketing,profit,count:list.length};
+ }
+ const m=summary(monthly),y=summary(yearly);
+ const block=(title,x)=>`<div class="card"><h3>${title}</h3><p>Verified orders: <b>${x.count}</b></p><p>Sales: <b>${money(x.revenue)}</b></p><p>Product costs: ${money(x.productCost)}</p><p>Delivery expenses: ${money(x.delivery)}</p><p>Packaging expenses: ${money(x.packaging)}</p><p>Marketing expenses: ${money(x.marketing)}</p><hr><h3>Estimated profit: ${money(x.profit)}</h3></div>`;
+ document.getElementById("reportResults").innerHTML=`<div class="grid2">${block("Monthly report: "+(month||"Select month"),m)}${block("Yearly report: "+year,y)}</div><p class="notice">Only owner-verified payments are counted. Profit is an estimate using product cost entered for each product, delivery, packaging and marketing settings. Add actual expenses carefully. Marketing expense is applied to both report periods as a simple estimate.</p>`;
+}
+function saveSettings(){
+ db.settings.whatsapp=document.getElementById("settingWhatsapp").value.trim();
+ db.settings.delivery=Number(document.getElementById("settingDelivery").value)||0;
+ db.settings.marketing=Number(document.getElementById("settingMarketing").value)||0;
+ db.settings.packaging=Number(document.getElementById("settingPackaging").value)||0;
+ db.settings.video=document.getElementById("settingVideo").value.trim();
+ db.settings.instagram=document.getElementById("settingInstagram").value.trim();
+ db.settings.facebook=document.getElementById("settingFacebook").value.trim();
+ db.settings.tiktok=document.getElementById("settingTikTok").value.trim();
+ saveData();applyVideo();renderSocial();alert("Store settings saved.");
+}
+function loadSettings(){
+ const s=db.settings;
+ document.getElementById("settingWhatsapp").value=s.whatsapp||"";
+ document.getElementById("settingDelivery").value=s.delivery||0;
+ document.getElementById("settingMarketing").value=s.marketing||0;
+ document.getElementById("settingPackaging").value=s.packaging||0;
+ document.getElementById("settingVideo").value=s.video||"";
+ document.getElementById("settingInstagram").value=s.instagram||"";
+ document.getElementById("settingFacebook").value=s.facebook||"";
+ document.getElementById("settingTikTok").value=s.tiktok||"";
+}
+function applyVideo(){
+ const v=document.getElementById("heroVideo");
+ if(db.settings.video){
+  v.src=db.settings.video;v.classList.add("active");v.style.display="block";
+  v.play().catch(()=>{});
+ }else{v.removeAttribute("src");v.classList.remove("active");v.style.display="none"}
+}
+function renderSocial(){
+ const s=db.settings;
+ document.getElementById("socialLinks").innerHTML=[
+  s.instagram?`<a href="${esc(s.instagram)}" target="_blank" rel="noopener">Instagram</a>`:"",
+  s.facebook?`<a href="${esc(s.facebook)}" target="_blank" rel="noopener">Facebook</a>`:"",
+  s.tiktok?`<a href="${esc(s.tiktok)}" target="_blank" rel="noopener">TikTok</a>`:""
+ ].filter(Boolean).join(" · ");
+}
+function printInvoice(id){
+ const o=db.orders.find(x=>x.id===id);if(!o)return;
+ const w=window.open("","_blank");if(!w)return alert("Please allow pop-ups to print invoices.");
+ w.document.write(`<html><head><title>${o.invoice}</title><style>body{font-family:Arial;padding:40px;color:#292522}h1{letter-spacing:5px;font-family:Georgia}table{width:100%;border-collapse:collapse;margin-top:25px}td,th{padding:12px;border-bottom:1px solid #ddd;text-align:left}.right{text-align:right}.gold{color:#9b805c}</style></head><body><h1>NAVORELL</h1><p class="gold">Wear What Makes You Feel Timeless.</p><h2>INVOICE</h2><p>Invoice: ${o.invoice}<br>Order: #${String(o.id).padStart(7,"0")}<br>Date: ${new Date(o.date).toLocaleDateString()}</p><p>Bill to: ${esc(o.name)}<br>${esc(o.phone)}<br>${esc(o.address)}</p><table><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr>${o.items.map(i=>`<tr><td>${esc(i.name)}</td><td>${i.qty}</td><td>${money(i.price)}</td><td>${money(i.price*i.qty)}</td></tr>`).join("")}</table><p class="right">Subtotal: ${money(o.subtotal)}<br>Discount: -${money(o.discount)}<br>Delivery: ${money(o.delivery)}<br><b>Total due: ${money(o.total)}</b></p><p>Thank you for choosing NAVORELL.</p><script>window.onload=()=>window.print()<\/script></body></html>`);
+ w.document.close();
+}
+function exportOrders(){
+ const rows=[["Order","Invoice","Date","Customer","Phone","Subtotal","Discount","Delivery","Total","Payment","Status"]];
+ db.orders.forEach(o=>rows.push([o.id,o.invoice,o.date,o.name,o.phone,o.subtotal,o.discount,o.delivery,o.total,o.payment,o.status]));
+ const csv=rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="navorell-orders.csv";a.click();URL.revokeObjectURL(a.href);
+}
+function resetDemo(){
+ if(!confirm("This will permanently clear the website data saved in this browser. Continue?"))return;
+ localStorage.removeItem(KEY);db=defaultData();saveData();loadSettings();renderProducts();renderDashboard();alert("Demo data reset.");
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal").forEach(m=>m.classList.remove("show"))});
+document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("reportYear").innerHTML=`<option>${new Date().getFullYear()}</option>`;
+renderProducts();saveCart();loadSettings();applyVideo();renderSocial();
+if(location.hash==="#owner")showModal("loginModal");
+</script>
+</body>
+</html>
